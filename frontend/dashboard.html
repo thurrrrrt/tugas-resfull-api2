@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sistem Akademik Kampus</title>
+    <title>Sistem Academic Kampus</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = { darkMode: 'class' }
@@ -66,8 +66,8 @@
                             <input type="text" id="nama" required placeholder="Contoh: Muchammad Imaduddin Ramadhani" class="w-full bg-slate-50 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-lg px-4 py-2.5 text-sm dark:text-white focus:bg-white dark:focus:bg-slate-800 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all duration-200 placeholder:text-slate-400">
                         </div>
                         <div>
-                            <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Program Studi</label>
-                            <input type="text" id="prodi" required placeholder="Contoh: Teknik Informatika" class="w-full bg-slate-50 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-lg px-4 py-2.5 text-sm dark:text-white focus:bg-white dark:focus:bg-slate-800 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all duration-200 placeholder:text-slate-400">
+                            <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Jurusan</label>
+                            <input type="text" id="jurusan" required placeholder="Contoh: Teknik Informatika" class="w-full bg-slate-50 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-lg px-4 py-2.5 text-sm dark:text-white focus:bg-white dark:focus:bg-slate-800 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all duration-200 placeholder:text-slate-400">
                         </div>
                         <div>
                             <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Angkatan</label>
@@ -106,7 +106,6 @@
         </div>
     </main>
 
-
 <script>
     // 1. INISIALISASI DARK MODE LOGIC
     const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
@@ -132,13 +131,13 @@
         }
     });
 
-    // 2. PROTEKSI HALAMAN & TOKEN (Diubah menuju index.html)
+    // 2. PROTEKSI HALAMAN & TOKEN
     const token = localStorage.getItem('token');
     if (!token) {
         window.location.href = 'index.html';
     }
 
-    // 3. LOGOUT SYSTEM (Diubah menuju index.html)
+    // 3. LOGOUT SYSTEM
     function logout() {
         Swal.fire({
             title: 'Keluar Sistem?',
@@ -189,7 +188,7 @@
                                         <span class="font-medium text-slate-900 dark:text-slate-100">${mhs.nama || '-'}</span>
                                     </div>
                                 </td>
-                                <td class="px-6 py-4">${mhs.prodi || '-'}</td>
+                                <td class="px-6 py-4">${mhs.jurusan || '-'}</td>
                                 <td class="px-6 py-4"><span class="bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 px-2.5 py-1 rounded-md text-xs font-medium">${mhs.angkatan || '-'}</span></td>
                                 <td class="px-6 py-4">
                                     <div class="flex justify-center gap-2 opacity-100 sm:opacity-80 group-hover:opacity-100 transition-opacity">
@@ -221,10 +220,10 @@
     document.getElementById('formTambah').addEventListener('submit', async function (e) {
         e.preventDefault();
         const data = {
-            nim: document.getElementById('nim').value,
-            nama: document.getElementById('nama').value,
-            prodi: document.getElementById('prodi').value,
-            angkatan: document.getElementById('angkatan').value,
+            nim: document.getElementById('nim').value.trim(),
+            nama: document.getElementById('nama').value.trim(),
+            jurusan: document.getElementById('jurusan').value.trim(),
+            angkatan: document.getElementById('angkatan').value.trim()
         };
 
         try {
@@ -240,7 +239,7 @@
 
             if (response.ok && result.status === 'success') {
                 Swal.fire({
-                    title: 'Berhasil!', text: result.message, icon: 'success',
+                    title: 'Berhasil!', text: result.message || 'Data berhasil disimpan!', icon: 'success',
                     background: document.documentElement.classList.contains('dark') ? '#1e293b' : '#fff',
                     color: document.documentElement.classList.contains('dark') ? '#fff' : '#545454'
                 });
